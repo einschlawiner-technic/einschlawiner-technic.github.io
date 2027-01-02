@@ -5,7 +5,7 @@
   "id": "/form-und-futter/",
   "start_url": "./?start=1",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#124a5c",
   "theme_color": "#124a5c",
   "icons": [

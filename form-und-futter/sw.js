@@ -1,5 +1,6 @@
-// Zuerst aus dem Speicher, damit der Start sofort weitergeht; im Hintergrund wird aktualisiert.
-const CACHE = "formfutter-v1";
+// Start vom Startbildschirm (?start) zuerst aus dem Speicher, damit es sofort weitergeht.
+// Alles andere zuerst aus dem Netz, damit Änderungen gleich ankommen.
+const CACHE = "formfutter-v2";
 const FILES = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -15,5 +16,7 @@ self.addEventListener("fetch", e => {
     if (r.ok) { const k = r.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put(e.request.url.split("?")[0], k))); }
     return r;
   });
-  e.respondWith(caches.match(e.request, {ignoreSearch: true}).then(r => { if (r) { neu.catch(() => {}); return r; } return neu; }));
+  const alt = caches.match(e.request, {ignoreSearch: true});
+  if (new URL(e.request.url).searchParams.has("start")) e.respondWith(alt.then(r => { if (r) { neu.catch(() => {}); return r; } return neu; }));
+  else e.respondWith(neu.catch(() => alt.then(r => r || Response.error())));
 });

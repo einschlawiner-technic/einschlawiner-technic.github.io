@@ -26,7 +26,7 @@ small,small a{color:#a9c3c9}
 <body>
 <img src="icon-512.png" alt="">
 <h1>Form und Futter</h1>
-<p id="text">Leg die App auf deinen Startbildschirm, dann öffnet sie sich mit einem Tipp.</p>
+<p id="text">Leg die App auf deinen Startbildschirm, dann öffnet sie sich mit einem Tipp im Vollbild.</p>
 <button class="k" id="inst" hidden>Auf den Startbildschirm</button>
 <p id="hand">In Chrome oben auf das Menü mit den drei Punkten tippen, dann auf „Zum Startbildschirm hinzufügen“.</p>
 <a class="k zwei" id="auf" href="https://claude.ai/artifact/62y9RgbL8SQxajmx5RkqZd">App öffnen</a>
@@ -34,7 +34,7 @@ small,small a{color:#a9c3c9}
 <script>
 // Vom Startbildschirm gestartet: gleich weiter zur App. Sonst diese Seite mit dem Knopf zum Installieren zeigen.
 const $=i=>document.getElementById(i),ziel=$('auf').href;
-if(matchMedia('(display-mode: standalone)').matches||new URLSearchParams(location.search).has('start')){
+if(matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||new URLSearchParams(location.search).has('start')){
   $('text').textContent='Die App wird geöffnet …';$('hand').hidden=true;location.replace(ziel);
 }
 let frage=null;
