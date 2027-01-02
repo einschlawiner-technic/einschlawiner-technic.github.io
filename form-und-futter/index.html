@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#124a5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Form und Futter</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center;color:#fff;background:linear-gradient(#124a5c,#0b333f 70%,#08262f);font:17px/1.5 system-ui,sans-serif}
+img{width:148px;height:148px;border-radius:34px;box-shadow:0 10px 30px #0006}
+h1{margin:22px 0 6px;font-size:30px;line-height:1.1}
+p{margin:0 0 18px;max-width:22em;color:#d5e4e7}
+.k{display:block;width:100%;max-width:320px;min-height:52px;margin:0 0 12px;padding:13px 18px;border:0;border-radius:14px;font:600 17px/1.5 system-ui,sans-serif;text-decoration:none;cursor:pointer;background:#ef6f48;color:#08262f}
+.k.zwei{background:#ffffff1f;color:#fff}
+.k:focus-visible{outline:3px solid #ffdf9e;outline-offset:3px}
+[hidden]{display:none!important}
+small,small a{color:#a9c3c9}
+</style>
+</head>
+<body>
+<img src="icon-512.png" alt="">
+<h1>Form und Futter</h1>
+<p id="text">Leg die App auf deinen Startbildschirm, dann öffnet sie sich mit einem Tipp.</p>
+<button class="k" id="inst" hidden>Auf den Startbildschirm</button>
+<p id="hand">In Chrome oben auf das Menü mit den drei Punkten tippen, dann auf „Zum Startbildschirm hinzufügen“.</p>
+<a class="k zwei" id="auf" href="https://claude.ai/artifact/62y9RgbL8SQxajmx5RkqZd">App öffnen</a>
+<small>Private App. Sie öffnet sich nur mit dem passenden Claude-Konto.<br><a href="../impressum.html">Impressum und Datenschutz</a></small>
+<script>
+// Vom Startbildschirm gestartet: gleich weiter zur App. Sonst diese Seite mit dem Knopf zum Installieren zeigen.
+const $=i=>document.getElementById(i),ziel=$('auf').href;
+if(matchMedia('(display-mode: standalone)').matches||new URLSearchParams(location.search).has('start')){
+  $('text').textContent='Die App wird geöffnet …';$('hand').hidden=true;location.replace(ziel);
+}
+let frage=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();frage=e;$('inst').hidden=false;$('hand').hidden=true});
+$('inst').onclick=async()=>{if(!frage)return;frage.prompt();await frage.userChoice;frage=null;$('inst').hidden=true};
+addEventListener('appinstalled',()=>{$('inst').hidden=$('hand').hidden=true;$('text').textContent='Fertig. Das Symbol liegt jetzt auf deinem Handy.'});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
